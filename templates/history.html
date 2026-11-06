@@ -138,7 +138,7 @@
   </table>
 </div>
 
-{% for r in history %}
+{% for r in rows %}
 {% if r.kind == 'expense' %}
 <!-- Модальное окно: Редактирование расхода из истории -->
 <div class="modal" id="modal-edit-hist-expense-{{ r.id }}" aria-hidden="true">

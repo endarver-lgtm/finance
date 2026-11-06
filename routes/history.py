@@ -50,6 +50,7 @@ def index():
     return render_template(
         "history.html",
         rows=display_rows,
+        history=display_rows,
         categories=list_history_category_names(),
         budget_categories=list_budget_categories(),
         income_sources=list_income_sources(),
