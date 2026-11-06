@@ -62,6 +62,19 @@ def create_app():
             mimetype="image/vnd.microsoft.icon",
         )
 
+    @app.route("/apple-touch-icon.png")
+    @app.route("/apple-touch-icon-precomposed.png")
+    @app.route("/apple-touch-icon-180x180.png")
+    @app.route("/apple-touch-icon-180x180-precomposed.png")
+    @app.route("/apple-touch-icon-152x152.png")
+    @app.route("/apple-touch-icon-120x120.png")
+    def apple_touch_icon():
+        return send_from_directory(
+            os.path.join(app.root_path, "static", "img"),
+            "apple-touch-icon.png",
+            mimetype="image/png",
+        )
+
     for bp in (
         auth_bp,
         dashboard_bp,
@@ -81,6 +94,7 @@ def create_app():
         if (
             request.path.startswith("/static/")
             or request.path == "/favicon.ico"
+            or request.path.startswith("/apple-touch-icon")
             or (request.endpoint and request.endpoint.startswith("auth."))
         ):
             return
