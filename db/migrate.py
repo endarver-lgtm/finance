@@ -216,6 +216,20 @@ def migrate_db(conn):
     if _table_exists(conn, "debts"):
         conn.execute("CREATE INDEX IF NOT EXISTS idx_debts_category_offset ON debts(category_id, offset_date)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_debts_expense_id ON debts(expense_id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_debts_person_date ON debts(person, date)")
+
+    # Performance indexes across all core nodes
+    if _table_exists(conn, "budget_entries"):
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_budget_entries_date ON budget_entries(date)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_budget_entries_cat_date ON budget_entries(category_id, date)")
+    if _table_exists(conn, "income_entries"):
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_income_entries_date ON income_entries(date)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_income_entries_src_date ON income_entries(source_id, date)")
+    if _table_exists(conn, "savings_entries"):
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_savings_entries_date ON savings_entries(date)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_savings_entries_goal ON savings_entries(goal_id)")
+    if _table_exists(conn, "balance_checks"):
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_balance_checks_date ON balance_checks(date)")
 
     ensure_system_categories(conn)
     _backfill_fx_and_flags(conn)

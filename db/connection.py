@@ -56,9 +56,16 @@ class SqliteConnection:
 
 
 def get_connection() -> SqliteConnection:
-    raw = sqlite3.connect(DATABASE_PATH)
+    raw = sqlite3.connect(DATABASE_PATH, timeout=20.0)
     raw.row_factory = _row_factory
     raw.execute("PRAGMA foreign_keys = ON")
+    try:
+        raw.execute("PRAGMA journal_mode = WAL")
+        raw.execute("PRAGMA synchronous = NORMAL")
+        raw.execute("PRAGMA temp_store = MEMORY")
+        raw.execute("PRAGMA cache_size = -64000")
+    except Exception:
+        pass
     return SqliteConnection(raw)
 
 

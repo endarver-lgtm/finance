@@ -1277,7 +1277,10 @@ def format_ai_markdown(text: str) -> str:
     return '\n'.join(output)
 
 
-def generate_ai_review(ref: Optional[date] = None) -> dict:
+_AI_REVIEW_CACHE = {"ref": None, "time": 0, "res": None}
+
+
+def generate_ai_review(ref: Optional[date] = None, force: bool = False) -> dict:
     """
     ИИ-аудит (Этап G):
     - Снимок для ИИ содержит ТОЛЬКО числа из metrics_core (SR, Surplus, R, Adh, BurnVar, SafePerDay, Forecast, Точность, CashFlow, цели).
@@ -1286,7 +1289,12 @@ def generate_ai_review(ref: Optional[date] = None) -> dict:
     - Эвристический фолбэк при отсутствии API-ключа.
     """
     import os
+    import time
     ref = ref or date.today()
+
+    if not force and _AI_REVIEW_CACHE["res"] and _AI_REVIEW_CACHE["ref"] == ref:
+        if (time.time() - _AI_REVIEW_CACHE["time"]) < 1800:  # 30 min cache
+            return _AI_REVIEW_CACHE["res"]
     start_m, end_m = period_bounds("month", ref)
 
     m = get_period_metrics(start_m, end_m)
@@ -1448,7 +1456,7 @@ def generate_ai_review(ref: Optional[date] = None) -> dict:
         )
         llm_text = format_ai_markdown(raw)
 
-    return {
+    res = {
         "text": llm_text,
         "is_ai_live": is_live,
         "model": active_model_name if is_live else ("Ошибка API" if error_hint else "Эвристический аудит"),
@@ -1456,3 +1464,7 @@ def generate_ai_review(ref: Optional[date] = None) -> dict:
         "insights": insights,
         "metrics": metrics,
     }
+    _AI_REVIEW_CACHE["ref"] = ref
+    _AI_REVIEW_CACHE["time"] = time.time()
+    _AI_REVIEW_CACHE["res"] = res
+    return res

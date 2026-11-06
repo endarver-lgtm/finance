@@ -135,6 +135,27 @@ SCHEMA_STATEMENTS = (
     CREATE INDEX IF NOT EXISTS idx_debts_expense_id ON debts(expense_id)
     """,
     """
+    CREATE INDEX IF NOT EXISTS idx_budget_entries_date ON budget_entries(date)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_budget_entries_cat_date ON budget_entries(category_id, date)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_income_entries_date ON income_entries(date)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_income_entries_src_date ON income_entries(source_id, date)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_savings_entries_date ON savings_entries(date)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_savings_entries_goal ON savings_entries(goal_id)
+    """,
+    """
+    CREATE INDEX IF NOT EXISTS idx_balance_checks_date ON balance_checks(date)
+    """,
+    """
     CREATE TABLE IF NOT EXISTS balance_checks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         date TEXT NOT NULL,

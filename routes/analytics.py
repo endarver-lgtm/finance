@@ -31,7 +31,6 @@ def index():
     shifts = category_comparison_and_pareto(ref, net=is_net)
     goals = goals_analytics(ref)
     insights = generate_smart_insights(ref)
-    ai_rev = generate_ai_review(ref)
     friends_card = get_friends_money_card()
 
     return render_template(
@@ -46,16 +45,18 @@ def index():
         shifts=shifts,
         goals=goals,
         insights=insights,
-        ai_review=ai_rev,
+        ai_review=None,
         friends_card=friends_card,
     )
 
 
-@bp.route("/refresh-ai", methods=["POST"])
+@bp.route("/ai-review", methods=["GET"])
+@bp.route("/refresh-ai", methods=["POST", "GET"])
 def refresh_ai():
     try:
         ref = date.today()
-        rev = generate_ai_review(ref)
+        force = request.args.get("force") in ("1", "true")
+        rev = generate_ai_review(ref, force=force)
         return jsonify({
             "success": True,
             "text": rev["text"],

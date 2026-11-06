@@ -91,41 +91,57 @@ function initAnalyticsCharts() {
     }
   }
 
-  // 3. AI refresh button listener
+  // 3. AI review async loader & refresh button listener
   const btnRefresh = document.getElementById('btnRefreshAi');
   const reviewContent = document.getElementById('aiReviewText');
   const reviewBadge = document.getElementById('aiReviewBadge');
-  if (btnRefresh && reviewContent) {
-    btnRefresh.addEventListener('click', async () => {
-      const originalText = btnRefresh.innerHTML;
+
+  async function fetchAiReview(force = false) {
+    if (!reviewContent) return;
+    if (btnRefresh) {
       btnRefresh.disabled = true;
       btnRefresh.innerHTML = '<span>Анализирую...</span>';
-      try {
-        const resp = await fetch('/analytics/refresh-ai', { method: 'POST' });
-        const data = await resp.json();
-        if (data.success && data.text) {
-          reviewContent.innerHTML = data.text;
-          const errBox = document.getElementById('aiReviewError');
-          if (errBox) {
-            if (data.error_hint) {
-              errBox.textContent = '⚠️ ' + data.error_hint;
-              errBox.style.display = 'block';
-            } else {
-              errBox.style.display = 'none';
-            }
-          }
-          if (reviewBadge && data.model) {
-            reviewBadge.textContent = '✨ ' + data.model;
-            reviewBadge.className = data.is_ai_live ? 'badge badge-ok' : (data.error_hint ? 'badge badge-danger' : 'badge badge-neutral');
+    }
+    try {
+      const url = force ? '/analytics/refresh-ai?force=1' : '/analytics/refresh-ai';
+      const resp = await fetch(url, { method: 'POST' });
+      const data = await resp.json();
+      if (data.success && data.text) {
+        reviewContent.innerHTML = data.text;
+        reviewContent.removeAttribute('data-auto-load');
+        const errBox = document.getElementById('aiReviewError');
+        if (errBox) {
+          if (data.error_hint) {
+            errBox.textContent = '⚠️ ' + data.error_hint;
+            errBox.style.display = 'block';
+          } else {
+            errBox.style.display = 'none';
           }
         }
-      } catch (e) {
-        console.error('Error refreshing AI audit:', e);
-      } finally {
-        btnRefresh.disabled = false;
-        btnRefresh.innerHTML = originalText;
+        if (reviewBadge && data.model) {
+          reviewBadge.textContent = '✨ ' + data.model;
+          reviewBadge.className = data.is_ai_live ? 'badge badge-ok' : (data.error_hint ? 'badge badge-danger' : 'badge badge-neutral');
+        }
+      } else if (data.error) {
+        reviewContent.innerHTML = '<p class="muted">Не удалось получить ответ ИИ: ' + data.error + '</p>';
       }
-    });
+    } catch (e) {
+      console.error('Error loading AI audit:', e);
+      reviewContent.innerHTML = '<p class="muted">Не удалось связаться с сервером. Нажмите «Обновить аудит» для повтора.</p>';
+    } finally {
+      if (btnRefresh) {
+        btnRefresh.disabled = false;
+        btnRefresh.innerHTML = '✨ Обновить аудит';
+      }
+    }
+  }
+
+  if (reviewContent && reviewContent.hasAttribute('data-auto-load')) {
+    fetchAiReview();
+  }
+
+  if (btnRefresh) {
+    btnRefresh.addEventListener('click', () => fetchAiReview(true));
   }
 }
 
