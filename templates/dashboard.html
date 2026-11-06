@@ -159,11 +159,7 @@
   <a href="{{ url_for('debts.index') }}" class="card kpi-card kpi-card--interactive">
     <div class="kpi-head">
       <span class="kpi-label">Долги</span>
-      {% if uncategorized_count > 0 %}
-      <span class="kpi-badge kpi-badge--danger" title="Неразнесённые долги">{{ uncategorized_count }} не разнесено</span>
-      {% else %}
       <span class="status-indicator"></span>
-      {% endif %}
     </div>
     <div class="kpi-value kpi-value--compact {% if debt_card.balance > 0.005 %}text-accent{% elif debt_card.balance < -0.005 %}text-danger{% endif %}">
       {{ debt_card.text }}

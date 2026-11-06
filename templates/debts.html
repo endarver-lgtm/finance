@@ -18,51 +18,6 @@
   </div>
 </header>
 
-{% if uncategorized_count > 0 %}
-<div class="card" style="margin-bottom: 20px; border-left: 4px solid var(--accent, #f59e0b);">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-    <div>
-      <strong style="color: var(--accent, #f59e0b);">⚠️ Неразнесённые долги: {{ uncategorized_count }}</strong>
-      <p class="muted font-sm" style="margin: 4px 0 0 0;">У этих записей не указана категория, поэтому они не зачитываются в аналитике расходов.</p>
-    </div>
-    {% if suggestions %}
-    <span class="badge badge-warning">Есть кандидаты для связи</span>
-    {% endif %}
-  </div>
-
-  {% if suggestions %}
-  <div style="margin-top: 12px; display: grid; gap: 8px;">
-    {% for s in suggestions %}
-    <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.07);">
-      <div>
-        <strong>{{ s.debt.person }}</strong>: {{ money(s.debt.amount, s.debt.currency) }} от {{ s.debt.date | db_date }}
-        {% if s.debt.comment %}<span class="muted font-sm">({{ s.debt.comment }})</span>{% endif %}
-      </div>
-      <div style="display: flex; gap: 8px; align-items: center;">
-        {% if s.suggestions %}
-          {% set top = s.suggestions[0] %}
-          <span class="muted font-sm">
-            {% if top.is_half %}Похоже на 50%:{% else %}Похоже на:{% endif %}
-            <strong>{{ top.category_name }}</strong> {{ money(top.amount) }} от {{ top.date | db_date }}
-          </span>
-          <form method="post" action="{{ url_for('debts.link_debt') }}" style="display: inline;">
-            <input type="hidden" name="debt_id" value="{{ s.debt.id }}">
-            <input type="hidden" name="category_id" value="{{ top.category_id }}">
-            <input type="hidden" name="expense_id" value="{{ top.expense_id }}">
-            <input type="hidden" name="offset_date" value="{{ top.date }}">
-            <button type="submit" class="btn btn-secondary btn-sm" title="Связать долг с расходом">Связать</button>
-          </form>
-        {% endif %}
-        <button type="button" class="btn-icon-subtle" data-open="modal-edit-debt-{{ s.debt.id }}" title="Указать категорию вручную">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-        </button>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-  {% endif %}
-</div>
-{% endif %}
 
 {% if persons|length > 1 %}
 <div class="period-switcher" style="margin-bottom: 20px;">
