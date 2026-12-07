@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <rect width="512" height="512" fill="#1D2129"/>
+  <!-- Outer subtle frame card representing a day ledger -->
+  <rect x="84" y="84" width="344" height="344" rx="52" fill="#FFFFFF"/>
+  <!-- Card header -->
+  <path d="M84 136 C84 107.28 107.28 84 136 84 H376 C404.72 84 428 107.28 428 136 V168 H84 Z" fill="#EEF1F6"/>
+  <!-- Week strip dots (7 days, 4th day highlighted) -->
+  <rect x="128" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+  <rect x="164" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+  <rect x="200" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+  <rect x="236" y="112" width="40" height="28" rx="8" fill="#1D2129"/>
+  <rect x="288" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+  <rect x="324" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+  <rect x="360" y="116" width="24" height="20" rx="6" fill="#CBD5E1"/>
+
+  <!-- 3 Tasks per day rows -->
+  <!-- Row 1: Main / Work done (teal check) -->
+  <rect x="116" y="196" width="280" height="60" rx="16" fill="#DDF1EC"/>
+  <circle cx="150" cy="226" r="14" fill="#2E9C82"/>
+  <path d="M143 226 L148 231 L158 221" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="180" y="218" width="172" height="16" rx="8" fill="#14604F"/>
+
+  <!-- Row 2: Study (cobalt) -->
+  <rect x="116" y="272" width="280" height="60" rx="16" fill="#E4EEFB"/>
+  <circle cx="150" cy="302" r="12" fill="#3B82C4"/>
+  <rect x="180" y="294" width="144" height="16" rx="8" fill="#1D4E89"/>
+
+  <!-- Row 3: Jobsearch (amber) -->
+  <rect x="116" y="348" width="280" height="60" rx="16" fill="#FDEBD3"/>
+  <circle cx="150" cy="378" r="12" fill="#E08A1E"/>
+  <rect x="180" y="370" width="120" height="16" rx="8" fill="#8A4B08"/>
+</svg>

@@ -1,0 +1,51 @@
+:root {
+  --bg-page: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-today-header: #EEF1F6;
+  --bg-raised: #F1F3F7;
+  --border: #E4E7EC;
+  --border-strong: rgba(29, 33, 41, 0.16);
+  --hairline: rgba(29, 33, 41, 0.08);
+
+  --text-primary: #1D2129;
+  --text-secondary: #667085;
+  --text-muted: #667085;
+
+  --btn-primary-bg: #1D2129;
+  --btn-primary-hover: #2C313C;
+  --btn-primary-text: #FFFFFF;
+
+  --type-study-bg: #E4EEFB;
+  --type-study-text: #1D4E89;
+  --type-study-dot: #3B82C4;
+
+  --type-skills-bg: #ECE8FA;
+  --type-skills-text: #4B3A9A;
+  --type-skills-dot: #7C6BD6;
+
+  --type-work-bg: #DDF1EC;
+  --type-work-text: #14604F;
+  --type-work-dot: #2E9C82;
+
+  --type-jobsearch-bg: #FDEBD3;
+  --type-jobsearch-text: #8A4B08;
+  --type-jobsearch-dot: #E08A1E;
+
+  --type-gig-bg: #FBE3E6;
+  --type-gig-text: #9A2B3C;
+  --type-gig-dot: #D9546A;
+
+  --danger-bg: #FBE3E6;
+  --danger-text: #9A2B3C;
+  --warning-bg: #FDEBD3;
+  --warning-text: #8A4B08;
+  --info-bg: #E4EEFB;
+  --info-text: #1D4E89;
+
+  --radius-badge: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
